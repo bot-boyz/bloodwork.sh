@@ -1,0 +1,14 @@
+{
+  "name": "payments",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "effect": "4.2.0",
+    "effect-monetization": "0.10.0",
+    "mppx": "0.22.1",
+    "viem": "2.58.8"
+  }
+}

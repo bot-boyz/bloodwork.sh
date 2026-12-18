@@ -1,0 +1,15 @@
+diff --git a/dist/index.js b/dist/index.js
+index 7ee83a8bc326ae9f894f30f0dca59c405f18b617..3b89c69d5952b15ac581d8b94990c03a1dbe0fbf 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -4939,7 +4939,9 @@ function getPanelDragHandle(target, panel) {
+   }
+   const header = target.closest(".dialkit-panel-header");
+   if (!header || !inner.contains(header)) return null;
+-  if (target.closest(DRAG_EXCLUSION_SELECTOR)) return null;
++  const excluded = target.closest(DRAG_EXCLUSION_SELECTOR);
++  if (excluded?.classList.contains("dialkit-folder-header-top") && header.contains(excluded)) return excluded;
++  if (excluded) return null;
+   return header;
+ }
+ function getPanelDragStart(pointerX, pointerY, panel) {

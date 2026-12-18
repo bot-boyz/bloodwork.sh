@@ -1,0 +1,42 @@
+// One project for the site (DOM, React JSX) and the Bun scripts beside it (brand, the Vite config and its plugins).
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "types": ["bun", "vite/client"],
+    // The shadcn CLI resolves its aliases from here too (components.json).
+    "paths": { "@/*": ["./src/*"] },
+
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+
+    "strict": true,
+    // Off, unlike the other workspaces: mdxcn's vendored components (src/mdxcn, kept as the shadcn CLI installed
+    // them) pass `prop={maybeUndefined}` to optional props throughout.
+    "exactOptionalPropertyTypes": false,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noImplicitOverride": true,
+    "skipLibCheck": true,
+    // `import "./globals.css"` is handled by Vite.
+    "noUncheckedSideEffectImports": false
+  },
+  "include": [
+    "src",
+    "brand",
+    "ai",
+    "legal",
+    "notFound",
+    "security",
+    "pages.ts",
+    "negotiate.ts",
+    "pirsch.ts",
+    "vite.config.ts",
+    "vite.widget.config.ts"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "bloodwork.sh",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun alchemy dev -c apps/bloodwork/alchemy.run.ts",
+    "dev:tunnel": "BLOODWORK_TUNNEL=true bun alchemy dev -c apps/bloodwork/alchemy.run.ts",
+    "tunnel": "bun apps/bloodwork/scripts/tunnel.ts",
+    "deploy": "bun --bun --env-file=.env.prod alchemy deploy -c apps/bloodwork/alchemy.run.ts --stage prod",
+    "plan": "bun --bun --env-file=.env.prod alchemy plan -c apps/bloodwork/alchemy.run.ts --stage prod --no-input --detailed",
+    "deploy:tunnel": "bun --bun --env-file=.env.prod alchemy deploy -c apps/bloodwork/tunnel.run.ts --stage prod",
+    "plan:tunnel": "bun --bun --env-file=.env.prod alchemy plan -c apps/bloodwork/tunnel.run.ts --stage prod --no-input --detailed",
+    "deploy:agent-sandbox": "bun --bun --env-file=.env.prod alchemy deploy -c apps/agent-sandbox/alchemy.run.ts --stage prod",
+    "typecheck": "bun run --filter '*' typecheck && bun check --no-script -p e2e",
+    "typecheck:effect": "bun run --filter '*' typecheck:effect",
+    "e2e": "bun e2e/bloodwork.ts",
+    "e2e:all": "bun e2e/bloodwork.ts all",
+    "e2e:cluster": "bun e2e/bloodwork-cluster.ts",
+    "e2e:junction": "bun e2e/bloodwork-junction.ts",
+    "e2e:link": "bun e2e/bloodwork-link.ts",
+    "e2e:prod": "bun e2e/bloodwork-prod.ts",
+    "e2e:payments": "bun e2e/bloodwork-payments.ts",
+    "video": "bun run --cwd apps/bloodwork-video render",
+    "check": "bun fmt --check && bun --bun oxlint && bun scripts/debt.ts",
+    "format": "bun fmt && bun --bun oxlint --fix",
+    "prepare": "git config core.hooksPath .githooks",
+    "doctor": "react-doctor"
+  },
+  "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.87",
+    "@alchemy.run/effect-cluster": "2.0.0-beta.87",
+    "@effect/platform-bun": "4.2.0",
+    "@effect/platform-node": "4.2.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@oxlint/plugins": "1.95.0",
+    "@resvg/resvg-js": "2.6.2",
+    "@stripe/link-cli": "1.7.1",
+    "@x402/core": "2.32.0",
+    "@x402/evm": "2.32.0",
+    "alchemy": "2.0.0-beta.87",
+    "effect": "4.2.0",
+    "mppx": "0.22.1",
+    "oxlint": "1.95.0",
+    "oxlint-plugin-react-doctor": "0.9.23",
+    "oxlint-tsgolint": "7.0.2009",
+    "playwright": "1.65.1",
+    "react-doctor": "0.9.23",
+    "viem": "2.58.8",
+    "workerd": "1.20261127.1"
+  },
+  "overrides": {
+    "@types/node": "26.6.11"
+  },
+  "patchedDependencies": {
+    "dialkit@2.2.1": "patches/dialkit@2.2.1.patch"
+  }
+}

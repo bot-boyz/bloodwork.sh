@@ -1,0 +1,22 @@
+[fmt]
+printWidth = 120
+semi = false
+trailingComma = "none"
+arrowParens = "always"
+embeddedLanguageFormatting = "off"
+sortImports = { ignoreCase = false, newlinesBetween = false, partitionByComment = true }
+ignorePatterns = [
+  "**/openapi.json",
+  "**/font-names.json",
+  "**/fonts/**",
+  "tools/oxlint/anti-slop/**",
+  ".agents/skills/**",
+  "apps/bloodwork-site/src/mdxcn/**",
+  "apps/bloodwork-site/src/routeTree.gen.ts",
+  "apps/bloodwork-site/src/lib/cn-tables.ts",
+  "apps/bloodwork-site/src/figures/hairline/kernel.js",
+  "**/*.md",
+  "**/*.mdx",
+  "**/*.html",
+  "**/*.yaml"
+]

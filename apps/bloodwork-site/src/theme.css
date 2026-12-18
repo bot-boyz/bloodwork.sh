@@ -1,0 +1,135 @@
+/* bloodwork.sh's palette and type (the site's stylesheet, globals.css, imports it): a
+   set of custom properties on :root (the source of truth) mapped onto Tailwind's theme, so `bg-void`, `text-bone`,
+   `border-vein` and `var(--blood)` are the same colour, and the base styles every page has. Imported after
+   `@import "tailwindcss"`. */
+
+/* Plex, split by brand/fonts.ts so a page fetches only the files whose ranges it uses: `-Basic` (ASCII and the copy's
+   punctuation), `-Latin1` (the rest of Latin-1), `-Pi` (arrows, ✓ and other symbols), and for Mono `-Box` (the box-drawing
+   and block glyphs). */
+@import "./fonts/faces.css";
+
+:root {
+  color-scheme: dark;
+
+  --void: #0a0606;
+  --crypt: #140e0e;
+  --vein: #2d2424;
+  --ash: #998f90;
+  --bone: #eee7dd;
+  --oxblood: #370408;
+  --clot: #760714;
+  --blood: #df202e;
+  --arterial: #ff4549;
+  --plasma: #e5cf94;
+
+  /* mdxcn's figures, restyled: the accent is arterial, the dashed frame vein, the surface behind corners and edge
+     titles void (set `--graph-surface: var(--crypt)` on a crypt panel). */
+  --background: var(--void);
+  --foreground: var(--bone);
+  --graph-surface: var(--void);
+  --graph-accent: var(--arterial);
+  --graph-accent-2: var(--plasma);
+  --graph-accent-3: var(--ash);
+  --graph-frame: var(--vein);
+  --graph-muted: var(--ash);
+  --graph-faint: var(--vein);
+  --contrast-14: var(--crypt);
+  --contrast-23: var(--vein);
+  --contrast-45: var(--ash);
+  --contrast-70: var(--bone);
+
+  /* shadcn's semantic tokens (the Base UI components in src/mdxcn/ui read them), in the palette: arterial for the
+     primary action and focus ring, crypt for muted surfaces, vein for edges. */
+  --card: var(--crypt);
+  --card-foreground: var(--bone);
+  --popover: var(--crypt);
+  --popover-foreground: var(--bone);
+  --primary: var(--arterial);
+  --primary-foreground: var(--void);
+  --secondary: var(--crypt);
+  --secondary-foreground: var(--bone);
+  --muted: var(--crypt);
+  --muted-foreground: var(--ash);
+  --accent: var(--vein);
+  --accent-foreground: var(--bone);
+  --destructive: var(--blood);
+  --border: var(--vein);
+  --input: var(--vein);
+  --ring: var(--arterial);
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-crypt: var(--crypt);
+  --color-vein: var(--vein);
+  --color-ash: var(--ash);
+  --color-bone: var(--bone);
+  --color-oxblood: var(--oxblood);
+  --color-clot: var(--clot);
+  --color-blood: var(--blood);
+  --color-arterial: var(--arterial);
+  --color-plasma: var(--plasma);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --color-graph-accent: var(--graph-accent);
+  --color-graph-accent-2: var(--graph-accent-2);
+  --color-graph-accent-3: var(--graph-accent-3);
+  --color-graph-frame: var(--graph-frame);
+  --color-graph-muted: var(--graph-muted);
+  --color-graph-faint: var(--graph-faint);
+  --color-contrast-14: var(--contrast-14);
+  --color-contrast-23: var(--contrast-23);
+  --color-contrast-45: var(--contrast-45);
+  --color-contrast-70: var(--contrast-70);
+}
+
+@layer base {
+  * {
+    border-color: var(--vein);
+  }
+  html {
+    background: var(--void);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--void);
+    color: var(--bone);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  a {
+    color: inherit;
+  }
+  ::selection {
+    background: var(--clot);
+    color: var(--bone);
+  }
+  :focus-visible {
+    outline: 1px solid var(--arterial);
+    outline-offset: 2px;
+  }
+}

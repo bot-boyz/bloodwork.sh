@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "sh.bloodwork/mcp",
+  "title": "bloodwork.sh",
+  "description": "Quest and Labcorp blood tests your agent can order: quote, book a draw, pay by card or wallet.",
+  "version": "0.1.0",
+  "websiteUrl": "https://bloodwork.sh",
+  "icons": [
+    { "src": "https://bloodwork.sh/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
+    { "src": "https://bloodwork.sh/apple-touch-icon.png", "mimeType": "image/png", "sizes": ["180x180"] }
+  ],
+  "remotes": [{ "type": "streamable-http", "url": "https://mcp.bloodwork.sh" }]
+}

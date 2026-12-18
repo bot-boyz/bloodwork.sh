@@ -1,0 +1,32 @@
+{
+  "name": "bloodwork",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "bun check --no-script -p .",
+    "typecheck:effect": "tsc --noEmit -p .",
+    "sync:tests": "JUNCTION_PRODUCTION=true bun --env-file=../../.env.junction scripts/sync-tests.ts",
+    "maps": "bun scripts/maps.ts",
+    "video": "bun scripts/video.ts",
+    "email:preview": "bun scripts/email-preview.ts"
+  },
+  "dependencies": {
+    "@effect/sql-d1": "4.2.0",
+    "bloodwork-site": "workspace:*",
+    "cold-start": "workspace:*",
+    "effect": "4.2.0",
+    "effect-cf": "0.59.0",
+    "effect-monetization": "0.10.0",
+    "mcp-feedback": "workspace:*",
+    "mcp-legacy": "workspace:*",
+    "mppx": "0.22.1",
+    "payments": "workspace:*",
+    "viem": "2.58.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261127.1",
+    "@effect/tsgo": "0.74.3",
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}

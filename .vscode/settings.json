@@ -1,0 +1,50 @@
+{
+  // Formatting is `bun fmt` (settings and ignores in bunfig.toml's [fmt]), run over stdin by Custom Local Formatters.
+  // Markdown, MDX, HTML and YAML are in bunfig's ignores, so it hands them back unchanged.
+  "customLocalFormatters.formatters": [
+    {
+      "command": "bun fmt --stdin-filepath \"${file}\"",
+      "languages": [
+        "javascript",
+        "javascriptreact",
+        "typescript",
+        "typescriptreact",
+        "json",
+        "jsonc",
+        "css",
+        "toml",
+        "markdown",
+        "mdx",
+        "html",
+        "yaml"
+      ]
+    }
+  ],
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "jkillian.custom-local-formatters",
+  "[javascript]": { "editor.defaultFormatter": "jkillian.custom-local-formatters" },
+  "[javascriptreact]": { "editor.defaultFormatter": "jkillian.custom-local-formatters" },
+  "[typescript]": { "editor.defaultFormatter": "jkillian.custom-local-formatters" },
+  "[typescriptreact]": { "editor.defaultFormatter": "jkillian.custom-local-formatters" },
+  "[json]": { "editor.defaultFormatter": "jkillian.custom-local-formatters" },
+  "[jsonc]": { "editor.defaultFormatter": "jkillian.custom-local-formatters" },
+  "[css]": { "editor.defaultFormatter": "jkillian.custom-local-formatters" },
+  "[toml]": { "editor.defaultFormatter": "jkillian.custom-local-formatters" },
+  "[markdown]": { "editor.defaultFormatter": "jkillian.custom-local-formatters" },
+  "[mdx]": { "editor.defaultFormatter": "jkillian.custom-local-formatters" },
+  "[html]": { "editor.defaultFormatter": "jkillian.custom-local-formatters" },
+  "[yaml]": { "editor.defaultFormatter": "jkillian.custom-local-formatters" },
+  "editor.rulers": [120],
+  "biome.enabled": false,
+  "prettier.enable": false,
+
+  // Linting is oxlint (oxlint.config.ts, type-aware through oxlint-tsgolint) via the Oxc extension; its oxfmt formatter
+  // stays off because bun fmt formats.
+  "oxc.enable.oxlint": true,
+  "oxc.enable.oxfmt": false,
+
+  // TypeScript 7 through the TypeScript (Native Preview) extension, on the workspaces' typescript package, which
+  // `effect-tsgo patch` (each Effect workspace's prepare) swaps for the Effect language service build.
+  "js/ts.experimental.useTsgo": true,
+  "js/ts.tsdk.path": "apps/bloodwork/node_modules/typescript"
+}

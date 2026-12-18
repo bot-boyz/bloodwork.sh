@@ -1,0 +1,22 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+.alchemy/
+.e2e/
+# bloodwork.sh's patient emails rendered with sample data (apps/bloodwork/scripts/email-preview.ts)
+.email-preview/
+.claude/settings.local.json
+.claude/worktrees/
+
+# bloodwork.sh's build (apps/bloodwork-site: Start's client build with its prerendered pages, and the Worker)
+apps/bloodwork-site/dist/
+# The MCP App, one HTML file the Worker imports (apps/bloodwork-site/vite.widget.config.ts)
+apps/bloodwork-site/build/
+.maps/
+.video/
+# bloodwork.sh's video: renders, stills and the Remotion bundle (apps/bloodwork-video)
+apps/bloodwork-video/out/
+
+agent-reference.local.json

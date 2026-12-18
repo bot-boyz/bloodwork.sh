@@ -1,0 +1,7 @@
+/* The MCP App's stylesheet (vite.widget.config.ts inlines it): Tailwind over the widget and the components it renders,
+   in the site's palette and type (theme.css, with Plex inlined). */
+@import "tailwindcss" source(none);
+@import "../theme.css";
+@source "./";
+@source "../booking";
+@source "../mdxcn/ui";

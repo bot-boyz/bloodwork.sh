@@ -1,0 +1,15 @@
+{
+  "name": "agent-sandbox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "bun check --no-script -p ."
+  },
+  "dependencies": {
+    "@cloudflare/sandbox": "1.0.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261127.1",
+    "@types/bun": "^1.4.5"
+  }
+}

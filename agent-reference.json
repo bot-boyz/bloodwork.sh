@@ -1,0 +1,16 @@
+{
+  "references": {
+    "effect": {
+      "source": "npm:effect@4.2.0",
+      "description": "Effect v4's source, tests and docs at the version this repo installs (packages/effect/test/httpapi/ for HttpApi)"
+    },
+    "maple": {
+      "source": "github:MapleTechLabs/maple",
+      "description": "MapleTechLabs' OpenTelemetry platform: a large production Effect v4 + alchemy + Bun monorepo, a worked example of idiomatic Effect services, layers and errors"
+    },
+    "alchemy": {
+      "source": "npm:alchemy@2.0.0-beta.87",
+      "description": "alchemy v2 (Effect-based IaC): the CLI and core every apps/*/alchemy.run.ts stack runs on"
+    }
+  }
+}

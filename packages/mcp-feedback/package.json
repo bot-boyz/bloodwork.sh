@@ -1,0 +1,12 @@
+{
+  "name": "mcp-feedback",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./binding": "./binding.ts"
+  },
+  "dependencies": {
+    "effect": "4.2.0"
+  }
+}

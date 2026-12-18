@@ -1,0 +1,75 @@
+/* bloodwork.sh's stylesheet, the one every page has inline (vite.config.ts): Tailwind, the site's palette and type (theme.css), the agents' logos and mdxcn's frames.
+   Dark only. Rules: `blood` only for shapes and text 24px and larger (red text below that is `arterial`); primary
+   buttons are `void` on `arterial`; edges are 1px `vein` hairlines; no glows, gradient text or shadows. */
+@import "tailwindcss";
+@import "./theme.css";
+/* The guides' words, not classes: their markup is in guides/GuidePages.tsx. */
+@source not "./guides/articles";
+@source not "./guides/compare";
+@source not "./guides/sources.ts";
+
+/* The agents' logos, masks for AgentLogo (src/hero/AgentLogo.tsx); Vite inlines each SVG here once. */
+[data-logo="claude"] {
+  mask-image: url("./logos/claude.svg");
+}
+[data-logo="chatgpt"] {
+  mask-image: url("./logos/chatgpt.svg");
+}
+[data-logo="grok"] {
+  mask-image: url("./logos/grok.svg");
+}
+[data-logo="muse"] {
+  mask-image: url("./logos/muse.svg");
+}
+[data-logo="instinct"] {
+  mask-image: url("./logos/instinct.svg");
+}
+[data-logo="gemini"] {
+  mask-image: url("./logos/gemini.svg");
+}
+[data-logo="codex"] {
+  mask-image: url("./logos/codex.svg");
+}
+[data-logo="claude-code"] {
+  mask-image: url("./logos/claude-code.svg");
+}
+
+/* mdxcn's lists (mdxcn/lib/graph-motion.ts useReveal): hidden while below the screen, then each item fades up. */
+[data-reveal="hidden"] > * {
+  opacity: 0;
+  transform: translateY(8px);
+}
+[data-reveal="shown"] > * {
+  transition:
+    opacity 220ms cubic-bezier(0.215, 0.61, 0.355, 1),
+    transform 220ms cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@utility graph-frame {
+  background-image:
+    repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px);
+  background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
+  background-position:
+    0 0,
+    100% 0,
+    0 100%,
+    0 0;
+  background-size:
+    100% 1px,
+    1px 100%,
+    100% 1px,
+    1px 100%;
+}
+
+@utility graph-rule {
+  height: 1px;
+  background-image: repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px);
+}
+
+@utility graph-rule-y {
+  width: 1px;
+  background-image: repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px);
+}

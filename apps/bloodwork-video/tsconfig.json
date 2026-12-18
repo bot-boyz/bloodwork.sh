@@ -1,0 +1,25 @@
+// The video (DOM, React JSX, bundled by Remotion's webpack) and its Bun scripts.
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "types": ["bun"],
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noImplicitOverride": true,
+    "skipLibCheck": true,
+    // `import "…/faces.css"` is handled by Remotion's webpack.
+    "noUncheckedSideEffectImports": false
+  },
+  "include": ["src", "scripts"]
+}

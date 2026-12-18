@@ -1,0 +1,173 @@
+{
+  "monetization": [
+    {
+      "file": "effect-monetization/src/mcp.ts",
+      "label": "effect-monetization@0.10.0/src/mcp.ts:94-98",
+      "lines": [
+        {
+          "key": "94",
+          "n": 94,
+          "text": "if (options.settleAfter !== true) {"
+        },
+        {
+          "key": "95",
+          "n": 95,
+          "text": "  return yield* Effect.matchEffect(monetization.pay(asked.value, carrier), {"
+        },
+        {
+          "key": "96",
+          "n": 96,
+          "text": "    onSuccess: (receipt) => Effect.provideService(effect, Paid, receipt),"
+        },
+        {
+          "key": "97",
+          "n": 97,
+          "text": "    onFailure: unpaid"
+        },
+        {
+          "key": "98",
+          "n": 98,
+          "text": "  })"
+        }
+      ]
+    },
+    {
+      "file": "effect-monetization/src/index.ts",
+      "label": "effect-monetization@0.10.0/src/index.ts:193-197, 215-219",
+      "lines": [
+        {
+          "key": "193",
+          "n": 193,
+          "text": "    const settle = pending.value.settle.pipe("
+        },
+        {
+          "key": "194",
+          "n": 194,
+          "text": "      Effect.catch(refused),"
+        },
+        {
+          "key": "195",
+          "n": 195,
+          "text": "      Effect.flatMap((settled) => Effect.map(plain(settled.meta), (meta): Receipt => ({ ...settled, meta }))),"
+        },
+        {
+          "key": "196",
+          "n": 196,
+          "text": "      // Once started, the payment may land, so a client disconnect must not abandon it."
+        },
+        {
+          "key": "197",
+          "n": 197,
+          "text": "      Effect.uninterruptible"
+        },
+        {
+          "key": "gap-215",
+          "n": null,
+          "text": ""
+        },
+        {
+          "key": "215",
+          "n": 215,
+          "text": "pay: Effect.fn(\"Monetization.pay\")((price: Price, carrier: Carrier) =>"
+        },
+        {
+          "key": "216",
+          "n": 216,
+          "text": "  validated(price).pipe("
+        },
+        {
+          "key": "217",
+          "n": 217,
+          "text": "    Effect.andThen(verified(price, carrier, true)),"
+        },
+        {
+          "key": "218",
+          "n": 218,
+          "text": "    Effect.flatMap((verification) => verification.settle)"
+        },
+        {
+          "key": "219",
+          "n": 219,
+          "text": "  )"
+        }
+      ]
+    },
+    {
+      "file": "effect-monetization/src/rails/X402.ts",
+      "label": "effect-monetization@0.10.0/src/rails/X402.ts:276-280",
+      "lines": [
+        {
+          "key": "276",
+          "n": 276,
+          "text": "if (!settled.success) {"
+        },
+        {
+          "key": "277",
+          "n": 277,
+          "text": "  return yield* Refused.make({"
+        },
+        {
+          "key": "278",
+          "n": 278,
+          "text": "    reason: `x402: ${brief(settled.errorMessage ?? settled.errorReason ?? \"not settled\")}`"
+        },
+        {
+          "key": "279",
+          "n": 279,
+          "text": "  })"
+        },
+        {
+          "key": "280",
+          "n": 280,
+          "text": "}"
+        }
+      ]
+    },
+    {
+      "file": "packages/payments/index.ts",
+      "label": "packages/payments/index.ts:84-86, 112-115",
+      "lines": [
+        {
+          "key": "84",
+          "n": 84,
+          "text": "tempo.charge({"
+        },
+        {
+          "key": "85",
+          "n": 85,
+          "text": "  recipient: wallet.address,"
+        },
+        {
+          "key": "86",
+          "n": 86,
+          "text": "  testnet: options.testnet,"
+        },
+        {
+          "key": "gap-112",
+          "n": null,
+          "text": ""
+        },
+        {
+          "key": "112",
+          "n": 112,
+          "text": "    X402.layer({"
+        },
+        {
+          "key": "113",
+          "n": 113,
+          "text": "      recipient: wallet.address,"
+        },
+        {
+          "key": "114",
+          "n": 114,
+          "text": "      network: options.testnet ? \"eip155:84532\" : \"eip155:8453\","
+        },
+        {
+          "key": "115",
+          "n": 115,
+          "text": "      facilitator: cdpFacilitator({ id: options.cdp.id, secret: options.cdp.secret })"
+        }
+      ]
+    }
+  ]
+}

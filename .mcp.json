@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "chrome": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@1.17.0",
+        "--browserUrl",
+        "http://127.0.0.1:9333",
+        "--no-usage-statistics",
+        "--no-performance-crux"
+      ]
+    },
+    "junction-docs": {
+      "type": "http",
+      "url": "https://docs.junction.com/mcp"
+    }
+  }
+}
