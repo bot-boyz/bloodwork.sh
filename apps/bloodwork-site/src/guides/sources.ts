@@ -351,7 +351,7 @@ export const SOURCES = {
   "x402-how-it-works": source(
     "How x402 works - Coinbase Developer Documentation",
     "Coinbase",
-    "https://docs.cdp.coinbase.com/x402/core-concepts/how-it-works"
+    "https://docs.cdp.coinbase.com/x402/how-it-works"
   ),
   "x402-welcome": source(
     "Overview - Coinbase Developer Documentation",
